@@ -1,7 +1,7 @@
 {
   "name": "casafari",
   "description": "Property data intelligence, built for AI agents. Casafari is the AI agent-native real estate data intelligence platform. Deduplicated, cleaned property graph. Europe's most complete property index.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Casafari",
     "email": "platform@casafari.com",
@@ -14,9 +14,12 @@
     "real-estate",
     "property-data",
     "mcp",
+    "property-sourcing",
     "comparables",
     "valuation",
     "area-insights",
+    "agencies",
+    "cadastre",
     "europe"
   ],
   "logo": "assets/icon-512.png",

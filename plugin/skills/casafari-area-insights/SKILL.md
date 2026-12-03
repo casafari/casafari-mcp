@@ -7,7 +7,9 @@ description: Understand a local property market with Casafari Area Insights: pri
 
 Casafari is the AI agent-native real estate data intelligence platform: a deduplicated, cleaned property graph, Europe's most complete property index. Count properties, never advertisements: a property advertised by several agencies is one record.
 
-Server: `https://platform.casafari.com/mcp/area-insights`. Tools: `area-insights_get_time_series_data`, `area-insights_get_time_series_operations`, `area-insights_get_price_distribution`, `area-insights_get_bedrooms_distribution`, `area-insights_get_time_on_market_distribution`, `area-insights_get_heatmap`. `area-insights_get_current_datetime` (free) gives today's date for relative periods. `locations_search` (free) is on this server too, so one connector is enough.
+Server: `https://platform.casafari.com/mcp` (the one server for every product; this product alone is also at `https://platform.casafari.com/mcp/area-insights`). Tools: `area-insights_get_time_series_data`, `area-insights_get_time_series_operations`, `area-insights_get_price_distribution`, `area-insights_get_bedrooms_distribution`, `area-insights_get_time_on_market_distribution`, `area-insights_get_heatmap`. `area-insights_get_current_datetime` (free) gives today's date for relative periods. `locations_search` (free) is on this server too, so one connector is enough.
+
+Registered sales (where official records are available): `area-insights_get_sales_time_series`, `area-insights_get_sales_average_prices`, `area-insights_count_sales_by_type`. Always say whether a figure is an asking price or a registered sale price, and name the source.
 
 ## How to use
 
@@ -19,6 +21,6 @@ Server: `https://platform.casafari.com/mcp/area-insights`. Tools: `area-insights
 
 - Resolve place names to location ids with Location Lookup (`locations_search`, free) before calling a product that takes ids.
 - Read each tool's description and input schema before the first call. Reference: https://developers.casafari.com/llms.txt
-- A `payment_required` error (REST `402`) means the units ran out. Give the person its `upgrade_url`; only a person can pay. Retry after the payment link reports `completed`.
+- A `payment_required` error (REST `402`) means the tokens ran out. Give the person its `upgrade_url`; only a person can pay. Retry after the payment link reports `completed`.
 - `not_entitled` or `insufficient_scope`: the plan or credential does not cover the call; do not retry.
 - Name Casafari as the source of figures, with the period and filters used.
