@@ -14,7 +14,7 @@
 
 **Property data intelligence, built for AI agents.** Casafari is the AI agent-native real estate data intelligence platform. Deduplicated, cleaned property graph. Europe's most complete property index.
 
-Connect Claude, ChatGPT, Cursor, VS Code, Gemini CLI or your own agent to five MCP servers on one account: comparables and price estimates, area insights, location lookup, agency analysis in Germany, and **Claro AI**, which finds commercial premises from a brief in plain words. Sign in with OAuth in the browser; there is no key to copy.
+Connect Claude, ChatGPT, Cursor, VS Code, Gemini CLI or your own agent to **one MCP server for every product**, `https://platform.casafari.com/mcp`: property sourcing, comparables and price estimates, registered sale prices, area insights, private seller leads, agency analysis (AgencyGraph), Spanish cadastre, parcel zoning, location lookup, and **Claro AI**, which finds commercial premises from a brief in plain words. Sign in with OAuth in the browser; there is no key to copy. Sign up is free, no card: the Free plan includes the usual free tokens to try every product.
 
 ```text
 /plugin marketplace add casafari/casafari-mcp
@@ -41,7 +41,7 @@ Casafari is listed in the [Cursor Directory](https://cursor.directory/plugins/ca
 
 Three moments from real Claude sessions with the Claro AI connector, recorded on 16 October 2026.
 
-**Claude sees the tools.** Ask what Claro can do and Claude lists its ten tools, from a brief in plain words to Location Intelligence for any point in Spain.
+**Claude sees the tools.** Ask what Claro can do and Claude lists its tools, from a brief in plain words to Location Intelligence for any point in Spain.
 
 <img src="assets/screenshots/claude-what-claro-can-do.png" alt="Claude listing the Claro AI tools available in the chat" width="720">
 
@@ -121,104 +121,94 @@ xychart-beta
 
 ```mermaid
 flowchart LR
-    A["Your agent<br/>Claude · ChatGPT · Cursor<br/>VS Code · Gemini CLI · custom"] -- "OAuth 2.1<br/>or cf_sk_ key" --> P(("platform.casafari.com"))
-    P --> L["Location Lookup<br/>/mcp/locations"]
-    P --> C["Comparables<br/>/mcp/comparables"]
-    P --> I["Area Insights<br/>/mcp/area-insights"]
-    P --> G["AgentGraph AI<br/>/mcp/agentgraph"]
-    P --> K["Claro AI<br/>/mcp/claro"]
-    L & C & I & G & K --> D[("Casafari property graph<br/>one record per property,<br/>with its full history")]
+    A["Your agent<br/>Claude · ChatGPT · Cursor<br/>VS Code · Gemini CLI · custom"] -- "OAuth 2.1<br/>or cf_sk_ key" --> P(("platform.casafari.com/mcp<br/>one server, every product"))
+    P --> S["Property Sourcing"]
+    P --> C["Comparables<br/>(+ with Transactions)"]
+    P --> I["Area Insights"]
+    P --> V["Private Seller Leads"]
+    P --> G["AgencyGraph"]
+    P --> K["Claro AI"]
+    P --> X["Cadastre · Parcel Zoning<br/>Location Lookup"]
+    S & C & I & V & G & K & X --> D[("Casafari property graph<br/>one record per property,<br/>with its full history")]
 ```
 
-One account, one key and one balance of units work on every server. Location Lookup is free and gives the location ids the other products take.
+One account, one key and one balance of tokens work on every product. Location Lookup is free and gives the location ids the other products take. Each call's cost in tokens is in its tool description.
 
 ## What you can ask
 
-| Ask your agent | Server |
+| Ask your agent | Product |
 |---|---|
-| *"What is a 3-bedroom flat of 110 m² near Avenida da Liberdade, Lisbon, worth? Use comparables within 1 km."* | Comparables |
+| *"Find 3-bedroom flats for sale under €600,000 in Lisbon's Estrela parish with a terrace."* | Property Sourcing |
+| *"What is a 3-bedroom flat of 110 m² near Avenida da Liberdade, Lisbon, worth? Use comparables within 1 km."* | Comparables (asking prices) |
+| *"What did flats near Plaza Mayor in Madrid actually sell for last year?"* | Comparables with Transactions (registered prices) |
 | *"How has the asking price per m² of flats in Valencia moved over the last three years?"* | Area Insights |
-| *"Which districts of Madrid have the highest price per m²?"* | Area Insights |
+| *"Which owners in Cascais put their house up for sale this week without an agency?"* | Private Seller Leads |
+| *"Rank the agencies in Málaga city by homes advertised, with their price cuts."* | AgencyGraph |
 | *"Find corner units in Madrid with a smoke outlet and no burger chain within 300 m."* | Claro AI |
-| *"Where in Barcelona do many people live and is there no gym?"* | Claro AI |
-| *"Which growing independent agencies in Munich should we approach?"* | AgentGraph AI |
+| *"What is the cadastral reference value of this property in Seville?"* | Cadastre |
 | *"What's the location id for Málaga?"* | Location Lookup |
 
-## The five MCP servers
+## The servers
 
-Each server has a server card at `<url>/.well-known/mcp/server-card.json`. Tools are named `<server>_<tool>`, and every server also has `account_status`.
+| Name | URL | What it is |
+|---|---|---|
+| `casafari` | `https://platform.casafari.com/mcp` | **The one server for every product (recommended).** Tools are named `<product>_<tool>`, plus `account_status`. Server card: `https://platform.casafari.com/mcp/.well-known/mcp/server-card.json`. |
+| `casafari-playbook` | `https://platform.casafari.com/mcp/playbook` | Playbooks: a second, optional connector that plans and runs multi-step jobs across products. Planning is free; a run needs OAuth sign-in. |
 
-| Name | URL | What it does | Glama |
-|---|---|---|---|
-| `casafari-comparables` | `https://platform.casafari.com/mcp/comparables` | Comparable properties and price estimates for a subject property (`comparables_get_comparables`). | [![casafari-comparables on Glama](https://glama.ai/mcp/connectors/com.casafari/comparables/badges/score.svg)](https://glama.ai/mcp/connectors/com.casafari/comparables) |
-| `casafari-area-insights` | `https://platform.casafari.com/mcp/area-insights` | Price series, price, bedroom and time-on-market distributions, growth and volatility, heatmaps by district. | [![casafari-area-insights on Glama](https://glama.ai/mcp/connectors/com.casafari/area-insights/badges/score.svg)](https://glama.ai/mcp/connectors/com.casafari/area-insights) |
-| `casafari-locations` | `https://platform.casafari.com/mcp/locations` | Find a place by name and get the location id every other product takes. Free. | [![casafari-locations on Glama](https://glama.ai/mcp/connectors/com.casafari/locations/badges/score.svg)](https://glama.ai/mcp/connectors/com.casafari/locations) |
-| `casafari-agentgraph` | `https://platform.casafari.com/mcp/agentgraph` | Real estate agencies and agents in Germany: screens, profiles, territory maps, partner briefs. Verified businesses only. | [![casafari-agentgraph on Glama](https://glama.ai/mcp/connectors/com.casafari/agentgraph/badges/score.svg)](https://glama.ai/mcp/connectors/com.casafari/agentgraph) |
-| `casafari-claro` | `https://platform.casafari.com/mcp/claro` | Commercial premises across Spain and commercial plots in Germany, searched from a brief in plain words. | [![casafari-claro on Glama](https://glama.ai/mcp/connectors/com.casafari/claro/badges/score.svg)](https://glama.ai/mcp/connectors/com.casafari/claro) |
+Products on the one server:
 
-MCP clients sign in with OAuth 2.1 in the browser: the server answers `401` with a `WWW-Authenticate` header that points to its protected-resource metadata, and a client discovers the rest from there. No key to copy. Unattended agents use a platform API key instead (`cf_sk_...`, as `Authorization: Bearer` or `X-API-Key`).
+| Product | Tools | Also its own server |
+|---|---|---|
+| Location Lookup | `locations_search`, `locations_get` (free) | `/mcp/locations` |
+| Property Sourcing | `property-sourcing_search`, `_count`, `_next_page`, `_get_property`, `_get_closing_prices`, `_resolve_listing`, `_create_smartlink`, `_save_to_folder`, `_create_market_study`, `_get_smartlink_activity` | `/mcp/property-sourcing` |
+| Comparables (asking prices) | `comparables_get_comparables`, `comparables_get_new_development_comparables` | `/mcp/comparables` |
+| Comparables with Transactions (asking + registered prices) | `comparables-transactions_get_comparables` | `/mcp/comparables-transactions` |
+| Area Insights | price, bedroom and time-on-market distributions, time series, heatmaps, and registered sales (`_get_sales_time_series`, `_get_sales_average_prices`, `_count_sales_by_type`) | `/mcp/area-insights` |
+| Private Seller Leads | `private-sellers_search`, `_get_listing`, `_coverage` | `/mcp/private-sellers` |
+| AgencyGraph (Spain, Portugal, Italy) | `agencygraph_*`: coverage, resolve agency, profile, area benchmark, market share, territory, network, screens, changes | `/mcp/agencygraph` |
+| Cadastre (Spain) | `cadastre_find`, `_get_property`, `_reference_value`, `_area_values`, `_zone_quotation` | `/mcp/cadastre` |
+| Parcel Zoning | `parcel-zoning_lookup`, `_coverage` | `/mcp/parcel-zoning` |
+| Claro AI | commercial premises in Spain and plots in Germany from a plain-words brief (`claro_*`, 9 tools) | `/mcp/claro` |
+
+**Alerts** (new properties and price changes delivered to your webhook) are REST only for now: `https://platform.casafari.com/v1/alerts`, on every plan including Free. See https://developers.casafari.com/docs/alerts. High Potential Seller Leads is REST only too.
+
+MCP clients sign in with OAuth 2.1 in the browser: the server answers `401` with a `WWW-Authenticate` header that points to its protected-resource metadata, and a client discovers the rest from there. Unattended agents use a platform API key instead (`cf_sk_...`, as `Authorization: Bearer` or `X-API-Key`).
 
 ## Connect
 
-Connect Location Lookup first; it is free and gives the ids the other products take. Docs for every client: https://developers.casafari.com/docs/connect.md
+Add the one server, `https://platform.casafari.com/mcp`. Docs for every client: https://developers.casafari.com/docs/connect.md
 
 ### Claude (claude.ai and desktop)
 
-Settings, Connectors, add a custom connector, paste a server URL from the table (for example `https://platform.casafari.com/mcp/comparables`) and sign in. Repeat for each server you want.
+Settings, Connectors, add a custom connector, paste `https://platform.casafari.com/mcp` and sign in. Optionally add `https://platform.casafari.com/mcp/playbook` for Playbooks.
 
 ### Claude Code
 
-Install the plugin from this repository (all five servers and five skills):
+Install the plugin from this repository (the one server, Playbooks and the skills):
 
 ```bash
 claude plugin marketplace add casafari/casafari-mcp
 claude plugin install casafari@casafari
 ```
 
-Or add servers one by one, then run `/mcp` to sign in:
+Or add the server yourself, then run `/mcp` to sign in:
 
 ```bash
-claude mcp add --transport http casafari-comparables https://platform.casafari.com/mcp/comparables
-claude mcp add --transport http casafari-area-insights https://platform.casafari.com/mcp/area-insights
-claude mcp add --transport http casafari-locations https://platform.casafari.com/mcp/locations
-claude mcp add --transport http casafari-agentgraph https://platform.casafari.com/mcp/agentgraph
-claude mcp add --transport http casafari-claro https://platform.casafari.com/mcp/claro
+claude mcp add --transport http casafari https://platform.casafari.com/mcp
 ```
 
 Docs: https://code.claude.com/docs/en/plugins and https://code.claude.com/docs/en/mcp
 
 ### Cursor
 
-From the [Cursor Directory](https://cursor.directory/plugins/casafari), or one-click install links below.
+From the [Cursor Directory](https://cursor.directory/plugins/casafari), or one click: [casafari](cursor://anysphere.cursor-deeplink/mcp/install?name=casafari&config=eyJ1cmwiOiJodHRwczovL3BsYXRmb3JtLmNhc2FmYXJpLmNvbS9tY3AifQ==) · [casafari-playbook](cursor://anysphere.cursor-deeplink/mcp/install?name=casafari-playbook&config=eyJ1cmwiOiJodHRwczovL3BsYXRmb3JtLmNhc2FmYXJpLmNvbS9tY3AvcGxheWJvb2sifQ==).
 
-One-click install, one link per server (format from https://cursor.com/docs/mcp/install-links):
-
-- [casafari-comparables](cursor://anysphere.cursor-deeplink/mcp/install?name=casafari-comparables&config=eyJ1cmwiOiJodHRwczovL3BsYXRmb3JtLmNhc2FmYXJpLmNvbS9tY3AvY29tcGFyYWJsZXMifQ==)
-- [casafari-area-insights](cursor://anysphere.cursor-deeplink/mcp/install?name=casafari-area-insights&config=eyJ1cmwiOiJodHRwczovL3BsYXRmb3JtLmNhc2FmYXJpLmNvbS9tY3AvYXJlYS1pbnNpZ2h0cyJ9)
-- [casafari-locations](cursor://anysphere.cursor-deeplink/mcp/install?name=casafari-locations&config=eyJ1cmwiOiJodHRwczovL3BsYXRmb3JtLmNhc2FmYXJpLmNvbS9tY3AvbG9jYXRpb25zIn0=)
-- [casafari-agentgraph](cursor://anysphere.cursor-deeplink/mcp/install?name=casafari-agentgraph&config=eyJ1cmwiOiJodHRwczovL3BsYXRmb3JtLmNhc2FmYXJpLmNvbS9tY3AvYWdlbnRncmFwaCJ9)
-- [casafari-claro](cursor://anysphere.cursor-deeplink/mcp/install?name=casafari-claro&config=eyJ1cmwiOiJodHRwczovL3BsYXRmb3JtLmNhc2FmYXJpLmNvbS9tY3AvY2xhcm8ifQ==)
-
-Or put this in `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project), schema from https://cursor.com/docs/mcp:
+Or put this in `~/.cursor/mcp.json` (or `.cursor/mcp.json` in a project):
 
 ```json
 {
   "mcpServers": {
-    "casafari-comparables": {
-      "url": "https://platform.casafari.com/mcp/comparables"
-    },
-    "casafari-area-insights": {
-      "url": "https://platform.casafari.com/mcp/area-insights"
-    },
-    "casafari-locations": {
-      "url": "https://platform.casafari.com/mcp/locations"
-    },
-    "casafari-agentgraph": {
-      "url": "https://platform.casafari.com/mcp/agentgraph"
-    },
-    "casafari-claro": {
-      "url": "https://platform.casafari.com/mcp/claro"
-    }
+    "casafari": { "url": "https://platform.casafari.com/mcp" }
   }
 }
 ```
@@ -227,62 +217,31 @@ This repository is also a Cursor plugin (`.cursor-plugin/plugin.json`, `mcp.json
 
 ### VS Code
 
-`.vscode/mcp.json` (schema: https://code.visualstudio.com/docs/copilot/customization/mcp-servers):
+`.vscode/mcp.json`:
 
 ```json
 {
   "servers": {
-    "casafari-comparables": {
-      "type": "http",
-      "url": "https://platform.casafari.com/mcp/comparables"
-    },
-    "casafari-area-insights": {
-      "type": "http",
-      "url": "https://platform.casafari.com/mcp/area-insights"
-    },
-    "casafari-locations": {
-      "type": "http",
-      "url": "https://platform.casafari.com/mcp/locations"
-    },
-    "casafari-agentgraph": {
-      "type": "http",
-      "url": "https://platform.casafari.com/mcp/agentgraph"
-    },
-    "casafari-claro": {
-      "type": "http",
-      "url": "https://platform.casafari.com/mcp/claro"
-    }
+    "casafari": { "type": "http", "url": "https://platform.casafari.com/mcp" }
   }
 }
 ```
 
 ### ChatGPT
 
-Turn on Developer mode in ChatGPT's settings (Apps and Connectors, advanced settings), create a connector, paste a server URL from the table as the MCP server URL, choose OAuth and sign in. Steps as published at https://developers.casafari.com/docs/connect.md.
+Search for **Casafari** in ChatGPT's apps once it is listed, or turn on Developer mode (Apps and Connectors, advanced settings), create a connector with `https://platform.casafari.com/mcp`, choose OAuth and sign in.
 
 ### Gemini CLI
-
-Install the extension (all five servers and `GEMINI.md`):
 
 ```bash
 gemini extensions install https://github.com/casafari/casafari-mcp
 ```
 
-Then run `/mcp auth casafari-comparables` (and the others) inside Gemini CLI. Or add servers one by one; the entry lands in `.gemini/settings.json` as `httpUrl`:
-
-```bash
-gemini mcp add --transport http casafari-comparables https://platform.casafari.com/mcp/comparables
-gemini mcp add --transport http casafari-area-insights https://platform.casafari.com/mcp/area-insights
-gemini mcp add --transport http casafari-locations https://platform.casafari.com/mcp/locations
-gemini mcp add --transport http casafari-agentgraph https://platform.casafari.com/mcp/agentgraph
-gemini mcp add --transport http casafari-claro https://platform.casafari.com/mcp/claro
-```
-
-Docs: https://github.com/google-gemini/gemini-cli/tree/main/docs/extensions
+Then run `/mcp auth casafari` inside Gemini CLI. Or: `gemini mcp add --transport http casafari https://platform.casafari.com/mcp`.
 
 ### Any other MCP client
 
-Any client that supports remote MCP servers over Streamable HTTP with OAuth works: give it a server URL from the table.
+Any client that supports remote MCP servers over Streamable HTTP with OAuth works: give it `https://platform.casafari.com/mcp`. Each product is also its own server at `https://platform.casafari.com/mcp/<product>` if you want only one.
 
 ### AWS: Kiro, Amazon Quick and Amazon Bedrock AgentCore Gateway
 
@@ -310,7 +269,7 @@ curl -X POST https://platform.casafari.com/v1/comparables/search \
 
 Full examples in [`examples/`](examples): [curl](examples/curl.sh), [Python](examples/python.py) and [TypeScript](examples/typescript.ts), each a Location Lookup, a Comparables call and a Claro search.
 
-The existing Casafari API at api.casafari.com is for contract clients only; its tokens do not work on the platform.
+Existing Casafari clients use the same MCP server (with a contract, on the Custom plan) and keep api.casafari.com for REST, with no linking or migration.
 
 ## What is in this repository
 
@@ -321,7 +280,7 @@ The existing Casafari API at api.casafari.com is for contract clients only; its 
 | `gemini-extension.json`, `GEMINI.md` | Gemini CLI extension |
 | `examples/` | REST examples; `examples/aws-agentcore/`, the Amazon Bedrock AgentCore Gateway sample |
 
-Skills: `casafari-comparables`, `casafari-area-insights`, `casafari-locations`, `casafari-agentgraph`, `casafari-claro`.
+Skills: `casafari-property-sourcing`, `casafari-comparables`, `casafari-area-insights`, `casafari-private-sellers`, `casafari-agencygraph`, `casafari-locations`, `casafari-claro`.
 
 ## Links
 

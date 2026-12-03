@@ -16,7 +16,7 @@ HEADERS = {"Authorization": f"Bearer {KEY}"}
 
 def call(method: str, path: str, **kw):
     r = requests.request(method, BASE + path, headers=HEADERS, timeout=60, **kw)
-    if r.status_code == 402:  # units ran out: a person opens upgrade_url to pay
+    if r.status_code == 402:  # tokens ran out: a person opens upgrade_url to pay
         raise SystemExit(f"payment_required: {r.json().get('upgrade_url')}")
     r.raise_for_status()
     return r.json()

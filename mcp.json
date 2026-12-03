@@ -1,19 +1,10 @@
 {
   "mcpServers": {
-    "casafari-comparables": {
-      "url": "https://platform.casafari.com/mcp/comparables"
+    "casafari": {
+      "url": "https://platform.casafari.com/mcp"
     },
-    "casafari-area-insights": {
-      "url": "https://platform.casafari.com/mcp/area-insights"
-    },
-    "casafari-locations": {
-      "url": "https://platform.casafari.com/mcp/locations"
-    },
-    "casafari-agentgraph": {
-      "url": "https://platform.casafari.com/mcp/agentgraph"
-    },
-    "casafari-claro": {
-      "url": "https://platform.casafari.com/mcp/claro"
+    "casafari-playbook": {
+      "url": "https://platform.casafari.com/mcp/playbook"
     }
   }
 }

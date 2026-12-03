@@ -7,7 +7,7 @@ description: Find a place by name with Casafari Location Lookup and get the loca
 
 Casafari is the AI agent-native real estate data intelligence platform: a deduplicated, cleaned property graph, Europe's most complete property index. Count properties, never advertisements: a property advertised by several agencies is one record.
 
-Server: `https://platform.casafari.com/mcp/locations`. Tools (free): `locations_search`, `locations_get`. REST: `GET https://platform.casafari.com/v1/locations/search?query=Madrid&country=ES`, `GET /v1/locations/{location_id}`, `GET /v1/locations/{location_id}/children`, `GET /v1/locations/by-coordinates`.
+Server: `https://platform.casafari.com/mcp` (the one server for every product; this product alone is also at `https://platform.casafari.com/mcp/locations`). Tools (free): `locations_search`, `locations_get`. REST: `GET https://platform.casafari.com/v1/locations/search?query=Madrid&country=ES`, `GET /v1/locations/{location_id}`, `GET /v1/locations/{location_id}/children`, `GET /v1/locations/by-coordinates`.
 
 ## How to use
 
@@ -19,6 +19,6 @@ Server: `https://platform.casafari.com/mcp/locations`. Tools (free): `locations_
 
 - Resolve place names to location ids with Location Lookup (`locations_search`, free) before calling a product that takes ids.
 - Read each tool's description and input schema before the first call. Reference: https://developers.casafari.com/llms.txt
-- A `payment_required` error (REST `402`) means the units ran out. Give the person its `upgrade_url`; only a person can pay. Retry after the payment link reports `completed`.
+- A `payment_required` error (REST `402`) means the tokens ran out. Give the person its `upgrade_url`; only a person can pay. Retry after the payment link reports `completed`.
 - `not_entitled` or `insufficient_scope`: the plan or credential does not cover the call; do not retry.
 - Name Casafari as the source of figures, with the period and filters used.

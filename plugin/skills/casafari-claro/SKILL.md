@@ -7,7 +7,7 @@ description: Find commercial premises for rent or sale across Spain (shops, rest
 
 Casafari is the AI agent-native real estate data intelligence platform: a deduplicated, cleaned property graph, Europe's most complete property index. Count properties, never advertisements: a property advertised by several agencies is one record. Claro is Casafari's AI search for commercial premises: it checks every premises in the property graph against each criterion of a brief.
 
-Server: `https://platform.casafari.com/mcp/claro`. REST: `https://platform.casafari.com/v1/claro` (OpenAPI https://platform.casafari.com/v1/claro/openapi.json). Premises cover all of Spain; plots cover Germany. Tools: `claro_search_premises` (start here), `claro_refine_search`, `claro_get_premises`, `claro_compare_premises`, `claro_market_snapshot`, `claro_explain_location`, `claro_brief_from_file`, `claro_search_plots`, `claro_get_plot`. The server card lists them with a `claro_` prefix.
+Server: `https://platform.casafari.com/mcp` (the one server for every product; this product alone is also at `https://platform.casafari.com/mcp/claro`). REST: `https://platform.casafari.com/v1/claro` (OpenAPI https://platform.casafari.com/v1/claro/openapi.json). Premises cover all of Spain; plots cover Germany. Tools: `claro_search_premises` (start here), `claro_refine_search`, `claro_get_premises`, `claro_compare_premises`, `claro_market_snapshot`, `claro_explain_location`, `claro_brief_from_file`, `claro_search_plots`, `claro_get_plot`. The server card lists them with a `claro_` prefix.
 
 ## How to use
 
@@ -28,6 +28,6 @@ Server: `https://platform.casafari.com/mcp/claro`. REST: `https://platform.casaf
 
 - Resolve place names to location ids with Location Lookup (`locations_search`, free) before calling a product that takes ids.
 - Read each tool's description and input schema before the first call. Reference: https://developers.casafari.com/llms.txt
-- A `payment_required` error (REST `402`) means the units ran out. Give the person its `upgrade_url`; only a person can pay. Retry after the payment link reports `completed`.
+- A `payment_required` error (REST `402`) means the tokens ran out. Give the person its `upgrade_url`; only a person can pay. Retry after the payment link reports `completed`.
 - `not_entitled` or `insufficient_scope`: the plan or credential does not cover the call; do not retry.
 - Name Casafari as the source of figures, with the period and filters used.
